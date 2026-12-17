@@ -1,32 +1,34 @@
-# Рішення та відкриті питання
+# Decisions and open questions
 
-Журнал рішень, щоб кожна нова сесія роботи над проєктом починалась не з нуля.
+A decision log, so every new working session starts with full context.
 
-## Прийняті рішення
+## Settled
 
-| # | Питання | Рішення |
-|---|---------|---------|
-| 1 | Мета | Спершу TikTok-канал і інструмент для себе; можливо пізніше — продукт для інших. |
-| 2 | Джерело даних | Аналізуємо саме популярні чужі ремікси. Некомерційний проєкт. Відомий ризик: заглушений звук / видалені відео в TikTok. Якщо дійде до продукту — питання даних переглянути. |
-| 3 | Рівень автоматизації | Асистент: аналізує і пропонує план реміксу, зведення — вручну в DAW. |
-| 4 | Стек | Python + DAW. |
-| 5 | Датасет | Таблиця вірусних реміксів: посилання й оригінал обирає людина, решту (BPM, тональність, перегляди тощо) рахує код. |
-| 6 | Звідки ремікси | YouTube через `yt-dlp`; TikTok — лише як джерело ідей. |
-| 7 | Що аналізуємо | Саму музику (тональність, гармонію, темп, енергію, структуру), а не тільки ярлики стилів. |
-| 8 | Рекомендації за плейлистом | Друга фаза. Плейлист — зі Spotify. Аудіо-ознаки рахуємо самі (Spotify закрив audio-features для нових застосунків наприкінці 2024). |
-| 9 | Інтерфейс | Спершу скрипт / Jupyter-ноутбук, пізніше Streamlit. |
-| 10 | Код | Публічний репозиторій `samulikyaros-ops/remix-lab`. |
-| 11 | Ресурси | Один ноутбук + Google Colab для важких задач. |
-| 12 | Метрика популярності | Просто абсолютна кількість переглядів: беремо дуже популярні ремікси, вік ролика не враховуємо. |
+| # | Topic | Decision |
+|---|-------|----------|
+| 1 | Goal | First a TikTok channel and a personal tool; maybe a product for others later. |
+| 2 | Data | We analyze popular third-party remixes. Non-commercial project. Known risk: muted audio / removed videos on TikTok. Revisit if this ever becomes a product. |
+| 3 | Automation | The app produces the remix itself: sped up / slowed, key- and tempo-matched mashups via stems, and a 15–30 s TikTok cut. |
+| 3a | Core rule | **No music generation at all.** Only analysis and transformation of existing audio. (Lyrics/voice generation: see open question.) |
+| 4 | Stack | Python; a DAW is optional for polishing. |
+| 5 | Dataset | A table of very popular remixes. Claude drafts a starting list of 100–150; the owner prunes and adds. Code computes everything else. |
+| 6 | Remix source | YouTube via `yt-dlp`, downloaded from the owner's Mac (cloud IPs get blocked). TikTok only as a source of ideas. |
+| 7 | What we analyze | The music itself: key, harmony, tempo, energy, structure, not just style labels. |
+| 8 | "Will people like it" | Mass taste first (learned from popular remixes). Personal taste later. |
+| 9 | Popularity metric | Raw view count: we take very popular remixes and ignore video age. |
+| 10 | Spotify | Owner has no Spotify, so it is out. Personal recommendations need another playlist source (open). |
+| 11 | Interface | A script / Jupyter notebook first, Streamlit later. |
+| 12 | Repo | Public `samulikyaros-ops/remix-lab`. `main` is stable, `dev` is for all work and testing. |
+| 13 | Hardware | One MacBook Pro (specs pending) + Google Colab for heavy jobs. |
+| 14 | Language | Everything in the repo is in English. |
 
-## Відкриті питання (раунд 3)
+## Open questions
 
-1. **Чий смак передбачаємо** — масовий (перегляди) і персональний (плейлист) як дві оцінки на одному ядрі ознак? Пропозиція: так.
-3. **Застосунок сам робить ремікс** (змінює рішення #3). Уточнити: який рівень — (a) сам рендерить аудіо sped up / slowed / мешап і вирізає 15–30 с для TikTok, DAW лише для полірування; (b) ще й генерує нові партії (біт, бас) через AI-генерацію музики. Пропозиція: (a) зараз, (b) пізніше.
-4. **Хто збирає список реміксів** — стартовий список 100–150 готує Claude, людина чистить і доповнює? Пропозиція: так.
-5. **Ноутбук і DAW** — ОС, RAM, чи є NVIDIA GPU, яка DAW? Потрібні факти.
-6. **Мова** — код англійською, документація українською? Пропозиція: так.
+1. **Lyrics / voice generation**: what exactly is allowed? (new lyrics only? a synthetic voice singing them? never cloning a real artist's voice?)
+2. **Mac specs**: chip (Intel / M1–M4), RAM, free disk. Decides what runs locally vs on Colab.
+3. **Local model**: which local model does the owner have in mind, and for what?
+4. **Playlist source for personal recommendations** (later phase): Apple Music, YouTube Music, local files?
 
-## Далі
+## Next
 
-Після закриття відкритих питань — план реалізації по фазах (`docs/plan.md`).
+Once the open questions are closed: an implementation plan by phase in `docs/plan.md`.

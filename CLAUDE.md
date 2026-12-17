@@ -1,6 +1,8 @@
-# remix-lab — інструкції для Claude
+# remix-lab: instructions for Claude
 
-- Спершу прочитай `docs/decisions.md`: там прийняті рішення і відкриті питання. Не змінюй прийняте рішення без явної згоди власника.
-- Нові рішення записуй у `docs/decisions.md`, план — у `docs/plan.md`.
-- Спілкування і документація — українською.
-- Коміти — без рядків `Co-Authored-By` і `Claude-Session`. Пуш прямо в `main`, без pull request, поки власник не скаже інакше.
+- Read `docs/decisions.md` first. Do not change a settled decision without the owner's explicit consent.
+- Record new decisions in `docs/decisions.md`; the plan lives in `docs/plan.md`.
+- Core rule: never generate music. Only analyze and transform existing audio.
+- Everything in the repo (code, comments, docs, commit messages) is in English.
+- Commits carry no `Co-Authored-By` or `Claude-Session` lines.
+- Do all work on the `dev` branch and push there; no pull requests unless the owner asks. `main` stays stable.
