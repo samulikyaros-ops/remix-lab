@@ -20,6 +20,24 @@ A tool that analyzes well-known songs and viral remixes, and turns existing trac
 - `main`: stable.
 - `dev`: all work and testing happens here.
 
-## Stack (tentative)
+## Setup on macOS
 
-Python on macOS, Jupyter, `yt-dlp`, beat_this, Essentia / librosa, Demucs or audio-separator for stems, python-stretch for time/pitch, later Streamlit.
+```bash
+brew install uv ffmpeg
+git clone -b dev https://github.com/samulikyaros-ops/remix-lab.git
+cd remix-lab
+uv venv && uv pip install -e ".[dev]"
+```
+
+## Usage
+
+```bash
+.venv/bin/remixlab analyze song.mp3          # BPM, key, Camelot, speed options
+.venv/bin/remixlab speed song.mp3 --semitones 3   # sped up, stays in key
+.venv/bin/remixlab compat Am F#               # can these two keys be mashed up?
+.venv/bin/python -m pytest -q                 # run the tests
+```
+
+## Plan
+
+See [docs/plan.md](docs/plan.md).

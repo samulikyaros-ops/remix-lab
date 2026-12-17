@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# Audio and downloads stay local (copyrighted material, large files)
+data/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg

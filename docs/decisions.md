@@ -9,7 +9,7 @@ A decision log, so every new working session starts with full context.
 | 1 | Goal | First a TikTok channel and a personal tool; maybe a product for others later. |
 | 2 | Data | We analyze popular third-party remixes. Non-commercial project. Known risk: muted audio / removed videos on TikTok. Revisit if this ever becomes a product. |
 | 3 | Automation | The app produces the remix itself: sped up / slowed, key- and tempo-matched mashups via stems, and a 15–30 s TikTok cut. |
-| 3a | Core rule | **No music generation at all.** Only analysis and transformation of existing audio. Generation is capped at text (e.g. lyrics). |
+| 3a | Core rule | **No music generation at all.** Only analysis and transformation of existing audio. Generation is capped at text (lyrics, subtitles). No synthetic singing voice; never clone a real artist's voice. |
 | 4 | Stack | Python; a DAW is optional for polishing. |
 | 5 | Dataset | A table of very popular remixes. Claude drafts a starting list of 100–150; the owner prunes and adds. Code computes everything else. |
 | 6 | Remix source | YouTube via `yt-dlp`, downloaded from the owner's Mac (cloud IPs get blocked). TikTok only as a source of ideas. |
@@ -21,12 +21,12 @@ A decision log, so every new working session starts with full context.
 | 12 | Repo | Public `samulikyaros-ops/remix-lab`. `main` is stable, `dev` is for all work and testing. |
 | 13 | Hardware | MacBook Pro 16" 2021, Apple M1 Pro, 32 GB RAM. Everything runs locally (PyTorch on MPS); Colab only as a fallback. |
 | 14 | Language | Everything in the repo is in English. |
+| 15 | Local LLM | Not needed for now. Music analysis uses small specialized models. Revisit if a task needs one (e.g. describing trends in words). |
 
 ## Open questions
 
-1. **Voice**: "max text" vs "a synthetic voice sings new lyrics" conflict; needs the owner's call. A real artist's voice is never cloned.
-2. **Local model**: which local model, and for what?
+None right now. New ones are added here as phases start.
 
 ## Next
 
-Once the open questions are closed: an implementation plan by phase in `docs/plan.md`.
+See [plan.md](plan.md).
