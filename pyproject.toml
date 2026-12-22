@@ -9,6 +9,7 @@ dependencies = [
     "librosa>=0.10",
     "soundfile>=0.12",
     "soxr>=0.3",
+    "streamlit>=1.40",
 ]
 
 [project.optional-dependencies]

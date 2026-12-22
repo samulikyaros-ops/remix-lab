@@ -31,11 +31,17 @@ uv venv && uv pip install -e ".[dev]"
 
 ## Usage
 
+**The easy way:** in Finder open the `remix-lab` folder and double-click **`Start remix-lab.command`**. A Terminal window opens (keep it open) and the app appears in your browser. It also pulls the latest version each time. Close the Terminal window to stop it.
+
+Tip: drag `Start remix-lab.command` to the right side of the Dock for one-click start.
+
+**From Terminal:**
+
 ```bash
-.venv/bin/remixlab analyze song.mp3          # BPM, key, Camelot, speed options
-.venv/bin/remixlab speed song.mp3 --semitones 3   # sped up, stays in key
-.venv/bin/remixlab compat Am F#               # can these two keys be mashed up?
-.venv/bin/python -m pytest -q                 # run the tests
+.venv/bin/remixlab analyze song.mp3              # BPM, key, Camelot, speed options
+.venv/bin/remixlab speed song.mp3 --semitones 3  # sped up, stays in key
+.venv/bin/remixlab compat Am F#                  # can these two keys be mashed up?
+.venv/bin/python -m pytest -q                    # run the tests
 ```
 
 ## Plan

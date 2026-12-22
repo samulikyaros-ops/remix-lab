@@ -9,6 +9,7 @@ Each phase ends with something usable. Work happens on `dev`; `main` is updated 
 - [x] Tempo (librosa beat tracker, refined by regression over all beats).
 - [x] Sped up / slowed render (tape-style: tempo and pitch together), whole-semitone options that stay in key.
 - [x] CLI: `remixlab analyze | speed | compat`; tests on synthetic signals.
+- [x] Browser UI (Streamlit): drop a song, see BPM/key, render and download sped-up/slowed; key matcher. Double-click launcher for macOS.
 - [ ] Check accuracy on 10–20 real songs on the Mac against known BPM/key (e.g. from tunebat or DJ software).
 - [ ] Optional better backends: beat_this for beats/downbeats, Essentia for key.
 
@@ -41,5 +42,4 @@ Each phase ends with something usable. Work happens on `dev`; `main` is updated 
 
 ## Later
 
-- Streamlit UI.
 - Personal recommendations from SoundCloud likes and playlists.

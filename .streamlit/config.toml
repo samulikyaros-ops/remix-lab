@@ -1,0 +1,13 @@
+[server]
+headless = true
+port = 8501
+maxUploadSize = 300
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+
+[client]
+toolbarMode = "minimal"

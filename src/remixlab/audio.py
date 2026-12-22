@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -65,13 +66,25 @@ def load(path: str | Path, sr: int | None = None, min_duration: float = MIN_DURA
     return audio
 
 
+def _safe_samples(audio: Audio) -> np.ndarray:
+    """(n, channels) samples, scaled down only if they would clip."""
+    peak = float(np.max(np.abs(audio.samples))) if audio.samples.size else 0.0
+    data = audio.samples / peak * 0.999 if peak > 1.0 else audio.samples
+    return np.ascontiguousarray(data.T)
+
+
 def save(audio: Audio, path: str | Path, overwrite: bool = False) -> Path:
-    """Write audio. Format from the extension (.wav, .flac, .ogg). Clips to [-1, 1]."""
+    """Write audio. Format from the extension (.wav, .flac, .ogg). Never clips."""
     p = Path(path)
     if p.exists() and not overwrite:
         raise FileExistsError(f"{p} exists; pass overwrite=True (or --force) to replace it")
     p.parent.mkdir(parents=True, exist_ok=True)
-    peak = float(np.max(np.abs(audio.samples))) if audio.samples.size else 0.0
-    data = audio.samples / peak * 0.999 if peak > 1.0 else audio.samples
-    sf.write(p, data.T, audio.sr)
+    sf.write(p, _safe_samples(audio), audio.sr)
     return p
+
+
+def encode_wav(audio: Audio) -> bytes:
+    """16-bit WAV bytes, for playing or downloading in the UI."""
+    buf = io.BytesIO()
+    sf.write(buf, _safe_samples(audio), audio.sr, format="WAV", subtype="PCM_16")
+    return buf.getvalue()
